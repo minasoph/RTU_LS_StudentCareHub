@@ -1,0 +1,770 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>RTU LS SSLG - Student Care Hub</title>
+
+    <style>
+        :root {
+            --rtu-dark-purple: #2c005e;
+            --rtu-bright-purple: #4a148c;
+            --rtu-gradient-light: #6a1b9a;
+            --rtu-gold: #fbc02d;
+            --rtu-gold-hover: #f9a825;
+            --bg-canvas: #eef2f7;
+            --panel-white: #ffffff;
+            --text-dark: #1e1e2f;
+            --text-muted: #5a6a85;
+            --border-color: #e2e8f0;
+            --danger: #ef4444;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI",
+                Roboto, Arial, sans-serif;
+        }
+
+        body {
+            background: var(--bg-canvas);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+
+        .dashboard-card {
+            width: 100%;
+            max-width: 1150px;
+            min-height: 700px;
+            background: var(--panel-white);
+            border-radius: 28px;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.06);
+            display: grid;
+            grid-template-columns: 42% 58%;
+            overflow: hidden;
+        }
+
+        /* LEFT PANEL */
+
+        .left-panel {
+            padding: 50px 45px;
+            background: linear-gradient(
+                135deg,
+                var(--rtu-dark-purple) 0%,
+                var(--rtu-gradient-light) 100%
+            );
+            color: #ffffff;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+
+        .badge {
+            width: fit-content;
+            margin-bottom: 35px;
+            padding: 8px 16px;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            border-radius: 20px;
+            background: rgba(255, 255, 255, 0.12);
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 0.85rem;
+            font-weight: 600;
+        }
+
+        .badge .dot {
+            width: 8px;
+            height: 8px;
+            background: var(--rtu-gold);
+            border-radius: 50%;
+        }
+
+        .main-title {
+            margin-bottom: 25px;
+            font-size: 3rem;
+            line-height: 1.15;
+            font-weight: 800;
+            letter-spacing: -1px;
+        }
+
+        .subtitle {
+            color: rgba(255, 255, 255, 0.8);
+            font-size: 1.05rem;
+            line-height: 1.6;
+        }
+
+        .left-footer-brand {
+            padding: 20px;
+            border: 1px solid rgba(255, 255, 255, 0.15);
+            border-radius: 18px;
+            background: rgba(255, 255, 255, 0.07);
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .logo-box {
+            width: 50px;
+            height: 50px;
+            background: #ffffff;
+            border-radius: 12px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            overflow: hidden;
+            flex-shrink: 0;
+        }
+
+        .logo-box img {
+            width: 100%;
+            height: auto;
+            object-fit: contain;
+        }
+
+        .brand-text h3 {
+            margin-bottom: 2px;
+            color: var(--rtu-gold);
+            font-size: 1rem;
+        }
+
+        .brand-text p {
+            color: rgba(255, 255, 255, 0.75);
+            font-size: 0.8rem;
+            line-height: 1.4;
+        }
+
+        /* RIGHT PANEL */
+
+        .right-panel {
+            padding: 50px;
+            background: #fafbfe;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        .form-step {
+            display: none;
+        }
+
+        .form-step.active {
+            display: block;
+            animation: fadeIn 0.4s ease-in-out;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(8px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .step-header {
+            margin-bottom: 12px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .step-indicator {
+            color: #4a5d78;
+            font-size: 0.85rem;
+            font-weight: 700;
+            letter-spacing: 1.5px;
+        }
+
+        .right-header-logo {
+            padding: 6px 14px;
+            border: 1px solid var(--border-color);
+            border-radius: 10px;
+            background: #ffffff;
+            color: var(--text-dark);
+            font-size: 0.8rem;
+            font-weight: 700;
+        }
+
+        .section-title {
+            margin-bottom: 10px;
+            color: var(--rtu-dark-purple);
+            font-size: 2.1rem;
+            font-weight: 800;
+        }
+
+        .section-subtitle {
+            margin-bottom: 30px;
+            color: var(--text-muted);
+            font-size: 0.95rem;
+        }
+
+        /* STEP 1 */
+
+        .consent-box {
+            margin: 25px 0 35px;
+            padding: 25px;
+            border: 1px solid var(--border-color);
+            border-radius: 16px;
+            background: #ffffff;
+            color: #475569;
+            font-size: 1rem;
+            line-height: 1.7;
+        }
+
+        .btn-primary {
+            padding: 16px 32px;
+            border: none;
+            border-radius: 14px;
+            background: var(--rtu-dark-purple);
+            color: #ffffff;
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 1rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: background 0.2s ease;
+        }
+
+        .btn-primary:hover {
+            background: var(--rtu-bright-purple);
+        }
+
+        /* STEP 2 */
+
+        .form-grid {
+            margin-bottom: 25px;
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 16px;
+        }
+
+        .form-card {
+            padding: 16px 20px;
+            border: 1px solid var(--border-color);
+            border-radius: 16px;
+            background: #ffffff;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        .full-width,
+        .identity-fields {
+            grid-column: span 2;
+        }
+
+        .field-label {
+            margin-bottom: 6px;
+            color: var(--rtu-bright-purple);
+            font-size: 0.75rem;
+            font-weight: 700;
+            letter-spacing: 0.5px;
+        }
+
+        .required {
+            color: var(--danger);
+        }
+
+        select,
+        input[type="text"],
+        textarea {
+            width: 100%;
+            padding-top: 4px;
+            border: none;
+            outline: none;
+            background: transparent;
+            color: var(--text-dark);
+            font-size: 0.95rem;
+        }
+
+        select {
+            padding-right: 25px;
+            cursor: pointer;
+            appearance: none;
+            background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='12' height='12' fill='%234a148c' viewBox='0 0 16 16'><path d='M7.247 11.14 2.451 5.658C1.885 5.013 2.345 4 3.204 4h9.592a1 1 0 0 1 .753 1.659l-4.796 5.48a1 1 0 0 1-1.506 0z'/></svg>");
+            background-repeat: no-repeat;
+            background-position: right 5px center;
+        }
+
+        textarea {
+            min-height: 120px;
+            resize: vertical;
+        }
+
+        .input-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+        }
+
+        .secure-submission-bar {
+            margin-top: 20px;
+            padding: 16px 20px;
+            border-radius: 18px;
+            background: linear-gradient(
+                90deg,
+                #12002b 0%,
+                var(--rtu-dark-purple) 100%
+            );
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 20px;
+        }
+
+        .secure-info h4 {
+            margin-bottom: 2px;
+            color: var(--rtu-gold);
+            font-size: 0.85rem;
+            font-weight: 700;
+            letter-spacing: 0.5px;
+        }
+
+        .secure-info p {
+            color: rgba(255, 255, 255, 0.75);
+            font-size: 0.78rem;
+        }
+
+        .submit-action-btn {
+            padding: 14px 24px;
+            border: none;
+            border-radius: 12px;
+            background: var(--rtu-gold);
+            color: var(--rtu-dark-purple);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 0.95rem;
+            font-weight: 700;
+            cursor: pointer;
+            box-shadow: 0 4px 15px rgba(251, 192, 45, 0.3);
+            transition: transform 0.1s ease, background 0.2s ease;
+        }
+
+        .submit-action-btn:hover {
+            background: var(--rtu-gold-hover);
+            transform: translateY(-1px);
+        }
+
+        .back-button {
+            margin-top: 15px;
+            padding: 10px 0;
+            border: none;
+            background: transparent;
+            color: var(--rtu-bright-purple);
+            font-size: 0.9rem;
+            font-weight: 700;
+            cursor: pointer;
+        }
+
+        .back-button:hover {
+            text-decoration: underline;
+        }
+
+        /* RESPONSIVE DESIGN */
+
+        @media (max-width: 900px) {
+            body {
+                align-items: flex-start;
+            }
+
+            .dashboard-card {
+                grid-template-columns: 1fr;
+            }
+
+            .left-panel {
+                padding: 40px 30px;
+                gap: 40px;
+            }
+
+            .main-title {
+                font-size: 2.3rem;
+            }
+
+            .right-panel {
+                padding: 30px 20px;
+            }
+        }
+
+        @media (max-width: 600px) {
+            .form-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .full-width,
+            .identity-fields {
+                grid-column: span 1;
+            }
+
+            .input-row {
+                grid-template-columns: 1fr;
+                gap: 16px;
+            }
+
+            .secure-submission-bar {
+                flex-direction: column;
+                text-align: center;
+            }
+
+            .submit-action-btn {
+                width: 100%;
+                justify-content: center;
+            }
+
+            .section-title {
+                font-size: 1.7rem;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <main class="dashboard-card">
+
+        <!-- LEFT PANEL -->
+        <section class="left-panel">
+            <div>
+                <div class="badge">
+                    <span class="dot"></span>
+                    Privacy First
+                </div>
+
+                <h1 class="main-title">
+                    Your voice<br>
+                    stays<br>
+                    protected.
+                </h1>
+
+                <p class="subtitle">
+                    RTU LS Student Care Hub opens only after consent, so every
+                    report starts with clarity and respect.
+                </p>
+            </div>
+
+            <div class="left-footer-brand">
+                <div class="logo-box">
+                    <img
+                        src="https://www.image2url.com/r2/default/files/1779448986767-332e4b30-c66f-4293-af13-b1a3caee93f6.png"
+                        alt="RTU LS SSLG Logo"
+                    >
+                </div>
+
+                <div class="brand-text">
+                    <h3>RTU LS SSLG</h3>
+                    <p>We lead, We serve, We care.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- RIGHT PANEL -->
+        <section class="right-panel">
+
+            <form
+                id="grievanceForm"
+                action="https://formsubmit.co/sslg.rtulaboratoryschool@rtu.edu.ph"
+                method="POST"
+            >
+                <!-- FormSubmit settings -->
+                <input
+                    type="hidden"
+                    name="_subject"
+                    value="New RTU LS SSLG Grievance Report!"
+                >
+
+                <input
+                    type="hidden"
+                    name="_template"
+                    value="table"
+                >
+
+                <input
+                    type="hidden"
+                    name="_next"
+                    value="https://sslgevsci.netlify.app"
+                >
+
+                <input
+                    type="hidden"
+                    name="Data_Privacy_Consent"
+                    id="privacyConsent"
+                    value="Not yet agreed"
+                >
+
+                <!-- ================= STEP 1 ================= -->
+                <div
+                    id="step1"
+                    class="form-step active"
+                    aria-labelledby="step1Title"
+                >
+                    <div class="step-header">
+                        <span class="step-indicator">STEP 1 OF 2</span>
+
+                        <div class="right-header-logo">
+                            RTU LS SSLG
+                        </div>
+                    </div>
+
+                    <h2 id="step1Title" class="section-title">
+                        Data Privacy Consent
+                    </h2>
+
+                    <div class="consent-box">
+                        <p>
+                            I voluntarily authorize the SSLG to collect and
+                            process the information I provide for the purpose
+                            of understanding student needs, improving services,
+                            and strengthening student leadership.
+                        </p>
+
+                        <br>
+
+                        <p>
+                            I understand that my data will be handled
+                            responsibly and confidentially, in accordance with
+                            RA 10173, also known as the Data Privacy Act of
+                            2012. My information will not be shared without my
+                            consent unless required by law.
+                        </p>
+
+                        <br>
+
+                        <p>
+                            Your voice matters. Please confirm your consent to
+                            continue.
+                        </p>
+                    </div>
+
+                    <button
+                        type="button"
+                        class="btn-primary"
+                        id="continueButton"
+                    >
+                        <span>✓</span>
+                        I Agree and Continue
+                    </button>
+                </div>
+
+                <!-- ================= STEP 2 ================= -->
+                <div
+                    id="step2"
+                    class="form-step"
+                    aria-labelledby="step2Title"
+                    aria-hidden="true"
+                >
+                    <div class="step-header">
+                        <span class="step-indicator">STEP 2 OF 2</span>
+
+                        <div class="right-header-logo">
+                            RTU LS SSLG
+                        </div>
+                    </div>
+
+                    <h2 id="step2Title" class="section-title">
+                        Grievance &amp; Reporting Form
+                    </h2>
+
+                    <p class="section-subtitle">
+                        Submit concerns, suggestions, or reports safely.
+                    </p>
+
+                    <div class="form-grid">
+
+                        <div class="form-card full-width">
+                            <label
+                                class="field-label"
+                                for="category"
+                            >
+                                CATEGORY OF REPORT
+                                <span class="required">*</span>
+                            </label>
+
+                            <select
+                                id="category"
+                                name="Category"
+                                required
+                            >
+                                <option value="" disabled selected>
+                                    Select report category
+                                </option>
+
+                                <option value="Academic Concern">
+                                    Academic Concern
+                                </option>
+
+                                <option value="Facilities and Infrastructure">
+                                    Facilities &amp; Infrastructure
+                                </option>
+
+                                <option value="Student Welfare and Bullying">
+                                    Student Welfare / Bullying
+                                </option>
+
+                                <option value="SSLG Suggestion or Initiative">
+                                    SSLG Suggestion / Initiative
+                                </option>
+
+                                <option value="Others">
+                                    Others
+                                </option>
+                            </select>
+                        </div>
+
+                        <div class="form-card identity-fields">
+                            <div class="input-row">
+
+                                <div>
+                                    <label
+                                        class="field-label"
+                                        for="studentName"
+                                    >
+                                        FULL NAME
+                                        <span class="required">*</span>
+                                    </label>
+
+                                    <input
+                                        type="text"
+                                        id="studentName"
+                                        name="Student_Name"
+                                        placeholder="Enter full name"
+                                        required
+                                    >
+                                </div>
+
+                                <div>
+                                    <label
+                                        class="field-label"
+                                        for="studentNumber"
+                                    >
+                                        STUDENT NUMBER
+                                        <span class="required">*</span>
+                                    </label>
+
+                                    <input
+                                        type="text"
+                                        id="studentNumber"
+                                        name="Student_Number"
+                                        placeholder="202X-XXXXX"
+                                        required
+                                    >
+                                </div>
+
+                            </div>
+                        </div>
+
+                        <div class="form-card full-width">
+                            <label
+                                class="field-label"
+                                for="gradeLevel"
+                            >
+                                GRADE LEVEL
+                                <span class="required">*</span>
+                            </label>
+
+                            <select
+                                id="gradeLevel"
+                                name="Grade_Level"
+                                required
+                            >
+                                <option value="" disabled selected>
+                                    Select grade level
+                                </option>
+
+                                <option value="Grade 7">Grade 7</option>
+                                <option value="Grade 8">Grade 8</option>
+                                <option value="Grade 9">Grade 9</option>
+                                <option value="Grade 10">Grade 10</option>
+                            </select>
+                        </div>
+
+                        <div class="form-card full-width">
+                            <label
+                                class="field-label"
+                                for="description"
+                            >
+                                REPORT DESCRIPTION
+                                <span class="required">*</span>
+                            </label>
+
+                            <textarea
+                                id="description"
+                                name="Report_Description"
+                                rows="5"
+                                placeholder="Write the details of your concern, suggestion, or report here..."
+                                required
+                            ></textarea>
+                        </div>
+
+                    </div>
+
+                    <div class="secure-submission-bar">
+                        <div class="secure-info">
+                            <h4>SECURE SUBMISSION</h4>
+                            <p>
+                                Your report will be sent directly to the RTU LS
+                                SSLG email inbox through FormSubmit.
+                            </p>
+                        </div>
+
+                        <button
+                            type="submit"
+                            class="submit-action-btn"
+                        >
+                            <span>🔒</span>
+                            Submit Report Securely
+                        </button>
+                    </div>
+
+                    <button
+                        type="button"
+                        class="back-button"
+                        id="backButton"
+                    >
+                        ← Back to Privacy Consent
+                    </button>
+                </div>
+
+            </form>
+        </section>
+
+    </main>
+
+    <script>
+        const step1 = document.getElementById("step1");
+        const step2 = document.getElementById("step2");
+        const continueButton = document.getElementById("continueButton");
+        const backButton = document.getElementById("backButton");
+        const privacyConsent = document.getElementById("privacyConsent");
+
+        function showStep(stepNumber) {
+            const isStepOne = stepNumber === 1;
+
+            step1.classList.toggle("active", isStepOne);
+            step2.classList.toggle("active", !isStepOne);
+
+            step1.setAttribute("aria-hidden", String(!isStepOne));
+            step2.setAttribute("aria-hidden", String(isStepOne));
+        }
+
+        continueButton.addEventListener("click", function () {
+            privacyConsent.value = "Agreed";
+            showStep(2);
+        });
+
+        backButton.addEventListener("click", function () {
+            showStep(1);
+        });
+    </script>
+
+</body>
+</html>
